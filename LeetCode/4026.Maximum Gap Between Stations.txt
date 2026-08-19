@@ -1,0 +1,37 @@
+class Solution {
+public:
+    int maximumGap(string skill, string station) 
+    {
+        if(skill.size() < 2)
+            return 0;
+        int earlistAssignment[skill.size()];
+        int latestAssignment[skill.size()];
+        int currentStationIndex = 0;
+        int currerntSkillIndex;
+        int currentGap = 0, maxGap = 0;
+        for (currerntSkillIndex = 0; currerntSkillIndex < skill.size(); currerntSkillIndex++)
+        {
+            while (skill[currerntSkillIndex] != station[currentStationIndex])
+                ++currentStationIndex;
+            
+            earlistAssignment[currerntSkillIndex] = currentStationIndex;
+            ++currentStationIndex;
+        }
+        currentStationIndex = station.size() - 1;
+        for (currerntSkillIndex = skill.size() - 1; currerntSkillIndex >= 0; currerntSkillIndex--)
+        {
+            while (skill[currerntSkillIndex] != station[currentStationIndex])
+                --currentStationIndex;
+            
+            latestAssignment[currerntSkillIndex] = currentStationIndex;
+            --currentStationIndex;
+        }
+        for (int i = 1; i < skill.size() ; i++)
+        {
+            currentGap = latestAssignment[i] - earlistAssignment[i - 1];
+            if(maxGap < currentGap)
+                maxGap = currentGap;
+        }
+        return maxGap;
+    }
+};
