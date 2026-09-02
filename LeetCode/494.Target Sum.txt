@@ -1,0 +1,19 @@
+class Solution {    
+private:
+    int getNumberOfDifferentExpression(int currentIndex, int currentSum, const vector<int>& nums, const int &target)
+    {
+        if(currentIndex == nums.size())
+        {
+            if(currentSum == target)
+                return 1;
+            else
+                return 0;
+        }
+        return getNumberOfDifferentExpression(currentIndex + 1, currentSum + nums[currentIndex], nums, target) + getNumberOfDifferentExpression(currentIndex + 1, currentSum + (nums[currentIndex] * -1), nums, target);
+    }
+public:
+    int findTargetSumWays(vector<int>& nums, int target) 
+    {
+        return getNumberOfDifferentExpression(0, 0, nums, target);
+    }
+};
