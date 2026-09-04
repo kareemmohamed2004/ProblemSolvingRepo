@@ -1,0 +1,30 @@
+class Solution {    
+private:
+    int getNumberOfDifferentExpression(int currentIndex, int currentSum, const vector<int>& nums, const int &target, unordered_map<string, int> &map)
+    {
+        if(currentIndex == nums.size())
+        {
+            if(currentSum == target)
+                return 1;
+            else
+                return 0;
+        }
+        string mapKey = to_string(currentIndex) + '-' + to_string(currentSum);
+        auto it = map.find(mapKey);
+
+        if (it != map.end())
+            return it->second;
+
+        int numberOfDiffererntExpressions = getNumberOfDifferentExpression(currentIndex + 1, currentSum + nums[currentIndex], nums, target, map) + getNumberOfDifferentExpression(currentIndex + 1, currentSum + (nums[currentIndex] * -1), nums, target, map);
+        
+        int mapValue = numberOfDiffererntExpressions;
+        map.insert(make_pair(mapKey, mapValue));
+        return numberOfDiffererntExpressions;
+    }
+public:
+    int findTargetSumWays(vector<int>& nums, int target) 
+    {
+        unordered_map<string, int> map;
+        return getNumberOfDifferentExpression(0, 0, nums, target, map);
+    }
+};
