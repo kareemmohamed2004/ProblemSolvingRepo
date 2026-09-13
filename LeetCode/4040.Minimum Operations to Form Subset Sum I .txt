@@ -1,0 +1,108 @@
+class Solution
+{
+private:
+    int getMinimumNumberOfOperations(int cunrrentIndex, int targetSum, vector<int> &nums, vector<vector<int>> &map)
+    {
+        if (targetSum == 0)
+            return 0;
+        if (targetSum < 0)
+            return -1;
+        if (0 < targetSum && nums.size() <= cunrrentIndex)
+            return -1;
+
+        int mapValue = getFromMap(map, cunrrentIndex, targetSum);
+        if (mapValue != INT_MIN)
+            return mapValue;
+
+        // Ignore value of current index.
+        int numberOfOperationsIfIgnoreCurrentValue = getMinimumNumberOfOperations(cunrrentIndex + 1, targetSum, nums, map);
+        if (numberOfOperationsIfIgnoreCurrentValue == -1)
+            numberOfOperationsIfIgnoreCurrentValue = INT_MAX;
+        if(numberOfOperationsIfIgnoreCurrentValue == 0)
+        {
+            insertInMap(map, cunrrentIndex, targetSum, 0);
+            return 0;
+        }
+
+        // Take value of current index.
+        int numberOfOperationsIfTakeCurrentValue = getMinimumNumberOfOperations(cunrrentIndex + 1, targetSum - nums[cunrrentIndex], nums, map);
+        if (numberOfOperationsIfTakeCurrentValue == -1)
+            numberOfOperationsIfTakeCurrentValue = INT_MAX;
+        if(numberOfOperationsIfTakeCurrentValue == 0)
+        {
+            insertInMap(map, cunrrentIndex, targetSum, 0);
+            return 0;
+        }
+
+        int currentIndexValue = nums[cunrrentIndex];
+        int numberOfMultiplicationOperations = 0;
+        int currentResult, minimumResultDuringMultiplication = INT_MAX;
+
+        do
+        {
+            currentIndexValue *= 2;
+            if (currentIndexValue > targetSum)
+                break;
+
+            numberOfMultiplicationOperations += 1;
+            currentResult = getMinimumNumberOfOperations(cunrrentIndex + 1, targetSum - currentIndexValue, nums, map);
+            if (currentResult != -1 && currentResult < minimumResultDuringMultiplication && (currentResult + numberOfMultiplicationOperations) < minimumResultDuringMultiplication)
+                minimumResultDuringMultiplication = currentResult + numberOfMultiplicationOperations;
+            
+            if(currentResult == 0)
+                break;
+        } while (currentIndexValue < targetSum);
+
+        currentIndexValue = nums[cunrrentIndex];
+        int numberOfDivisionOperations = 0;
+        int minimumResultDuringDivision = INT_MAX;
+
+        do
+        {
+            currentIndexValue /= 2;
+            if (currentIndexValue <= 0)
+                break;
+
+            numberOfDivisionOperations += 1;
+            currentResult = getMinimumNumberOfOperations(cunrrentIndex + 1, targetSum - currentIndexValue, nums, map);
+            if (currentResult != -1 && currentResult < minimumResultDuringDivision && (currentResult + numberOfDivisionOperations) < minimumResultDuringDivision)
+                minimumResultDuringDivision = currentResult + numberOfDivisionOperations; 
+            
+            if(currentResult == 0)
+                break;
+        } while (currentIndexValue > 0);
+
+        int minimumNumberOfOperatinos = min(min(numberOfOperationsIfIgnoreCurrentValue, numberOfOperationsIfTakeCurrentValue), min(minimumResultDuringMultiplication, minimumResultDuringDivision));
+        if (minimumNumberOfOperatinos == INT_MAX)
+            minimumNumberOfOperatinos = -1;
+        insertInMap(map, cunrrentIndex, targetSum, minimumNumberOfOperatinos);
+        return minimumNumberOfOperatinos;
+    }
+
+    void insertInMap(vector<vector<int>> &map, int index, int target, int value)
+    {
+        map[index][target - 1] = value;
+        //May be the root cause of the time limit exceeded issue.
+        // string key = to_string(index) + '-' + to_string(target);
+        // auto it = map.find(key);
+        // if (it != map.end() && value < it->second)
+        //     map[key] = value;
+        // else
+        //     map.insert(make_pair(key, value));
+    }
+
+    int getFromMap(vector<vector<int>> &map, int index, int target)
+    {
+        return map[index][target - 1];
+    }
+
+public:
+    int minOperations(vector<int> &nums, int sum)
+    {
+        int rows = nums.size();
+        int columns = sum;
+        vector<vector<int>> map(rows, vector<int>(columns, INT_MIN));
+        int result = getMinimumNumberOfOperations(0, sum, nums, map);
+        return (result == INT_MAX || result < 0) ? -1 : result;
+    }
+};
