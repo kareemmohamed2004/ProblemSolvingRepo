@@ -1,0 +1,27 @@
+#include <iostream>
+#include <math.h>
+using namespace std;
+
+class ProblemAnswer
+{
+    public:
+    bool Solve(unsigned long long firstNumber, unsigned long long secondNumber, unsigned long long thirdNumber, unsigned long long fourhtNumber)
+    {
+        double firstPowerCalculation = secondNumber * (log(firstNumber));
+        double secondPowerCalculation = fourhtNumber * (log(thirdNumber));
+        return firstPowerCalculation > secondPowerCalculation;
+    }
+};
+
+int main()
+{
+    unsigned long long n1,n2,n3,n4;
+    cin>>n1>>n2>>n3>>n4;
+    ProblemAnswer problemAnswer;
+    if(problemAnswer.Solve(n1,n2,n3,n4))
+        cout<<"YES";
+    else
+        cout<<"NO";
+
+    return 0;
+}
