@@ -1,0 +1,30 @@
+#include <iostream>
+using namespace std;
+
+class ProblemAnswer
+{
+    public:
+    unsigned int Solve(unsigned long long firstNumber, unsigned long long secondNumber, unsigned long long thirdNumber, unsigned long long fourhtNumber)
+    {
+        unsigned long long firstTwoNumbersMultiplication, secondTwoNumbersMultiplication;
+        unsigned int lastTwoDigitsOfFirstMultiplication, lastTwoDigitsOfSecondMultiplication;
+        firstTwoNumbersMultiplication = firstNumber * secondNumber;
+        secondTwoNumbersMultiplication = thirdNumber * fourhtNumber;
+        lastTwoDigitsOfFirstMultiplication = firstTwoNumbersMultiplication % 100;
+        lastTwoDigitsOfSecondMultiplication = secondTwoNumbersMultiplication % 100;
+        return (lastTwoDigitsOfFirstMultiplication * lastTwoDigitsOfSecondMultiplication) % 100;        
+    }
+};
+
+int main()
+{
+    unsigned int n1,n2,n3,n4;
+    cin>>n1>>n2>>n3>>n4;
+    ProblemAnswer problemAnswer;
+    unsigned int result = problemAnswer.Solve(n1,n2,n3,n4);
+    if(result<10)
+        cout<<'0'<<result;
+    else
+        cout<<result;
+    return 0;
+}
