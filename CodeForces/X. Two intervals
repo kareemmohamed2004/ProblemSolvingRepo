@@ -1,0 +1,73 @@
+#include <iostream>
+using namespace std;
+
+class IntervalsIntersection
+{
+    private:
+    unsigned long firstIntervalLeft, firstIntervalRight, secondIntervalLeft, secondIntervalRight;
+
+    public:
+    IntervalsIntersection(unsigned long firstIntervalLeft, unsigned long firstIntervalRight, unsigned long secondIntervalLeft, unsigned long secondIntervalRight)
+    {
+        this->firstIntervalLeft = firstIntervalLeft;
+        this->firstIntervalRight = firstIntervalRight;
+        this->secondIntervalLeft = secondIntervalLeft;
+        this->secondIntervalRight = secondIntervalRight;
+    }
+
+    void PrintIntersection()
+    {
+        unsigned long smallerIntervalStart, smallerIntervalEnd, largerIntervalStart, largerIntervalEnd;
+        if(firstIntervalLeft < secondIntervalLeft)
+        {
+            smallerIntervalStart = firstIntervalLeft;
+            smallerIntervalEnd = firstIntervalRight;
+            largerIntervalStart = secondIntervalLeft;
+            largerIntervalEnd = secondIntervalRight;
+        }
+        if(secondIntervalLeft < firstIntervalLeft)
+        {
+            smallerIntervalStart = secondIntervalLeft;
+            smallerIntervalEnd = secondIntervalRight;
+            largerIntervalStart = firstIntervalLeft;
+            largerIntervalEnd = firstIntervalRight;
+        }
+        if(firstIntervalLeft == secondIntervalLeft)
+        {
+            if(firstIntervalRight < secondIntervalRight)
+            {
+                smallerIntervalStart =  firstIntervalLeft;
+                smallerIntervalEnd =  firstIntervalRight; 
+                largerIntervalStart = secondIntervalLeft;
+                largerIntervalEnd = secondIntervalRight;
+            }
+            if(secondIntervalRight < firstIntervalRight)
+            {
+                smallerIntervalStart = secondIntervalLeft;
+                smallerIntervalEnd = secondIntervalRight;
+                largerIntervalStart = firstIntervalLeft;
+                largerIntervalEnd = firstIntervalRight;
+            }
+        }
+        if(largerIntervalStart <= smallerIntervalEnd)
+        {
+            if(largerIntervalEnd <= smallerIntervalEnd)
+                cout<<largerIntervalStart<<" "<<largerIntervalEnd;
+            else
+                cout<<largerIntervalStart<<" "<<smallerIntervalEnd;
+                
+            return;
+        }
+        else
+            cout<<-1;
+    }
+};
+
+int main()
+{
+    unsigned long l1,r1,l2,r2;
+    cin>>l1>>r1>>l2>>r2;
+    IntervalsIntersection intersection(l1,r1,l2,r2);
+    intersection.PrintIntersection();
+    return 0;
+}
