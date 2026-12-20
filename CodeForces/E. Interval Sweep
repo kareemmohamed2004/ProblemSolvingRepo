@@ -1,0 +1,31 @@
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+class ProblemAnswer
+{
+    public:
+    bool IsValidIntervalExist(unsigned short countOfOddNumbers, unsigned short countOfEvenNumbers)
+    {
+        if(countOfOddNumbers == 0 && countOfEvenNumbers == 0)
+            return false;
+            
+        if(abs(countOfOddNumbers - countOfEvenNumbers) < 2)
+            return true;
+        
+        return false;
+    }
+};
+
+int main()
+{
+    unsigned short countOfOddNumbers, countOfEvenNumbers;
+    cin>>countOfOddNumbers>>countOfEvenNumbers;
+    ProblemAnswer problemAnswer;
+    if(problemAnswer.IsValidIntervalExist(countOfOddNumbers, countOfEvenNumbers))
+        cout<<"YES";
+    else
+        cout<<"NO";
+
+    return 0;
+}
