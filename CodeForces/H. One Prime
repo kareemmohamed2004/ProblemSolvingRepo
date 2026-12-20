@@ -1,0 +1,29 @@
+#include <iostream>
+using namespace std;
+
+class ProblemAnswer
+{
+    public:
+    bool IsPrime(unsigned int number)
+    {
+        for (unsigned int i = 2; i < number; ++i)
+        {
+            if(number % i == 0)
+                return false;
+        }
+        return true;
+    }
+};
+
+int main()
+{
+    unsigned int number;
+    cin>>number;
+    ProblemAnswer problemAnswer;
+    if(problemAnswer.IsPrime(number))
+        cout<<"YES";
+    else
+        cout<<"NO";
+
+    return 0;
+}
