@@ -1,0 +1,39 @@
+#include <iostream>
+using namespace std;
+
+class ProblemAnswer
+{
+    public:
+    unsigned long long GetMaxNumberofKatryoshka(unsigned long long countOfEyes, unsigned long long countOfMouths, unsigned long long countOfBodies)
+    {
+        unsigned long long countOfCurrentMethod = 0, totalNumberOfKatryoshka = 0;
+        countOfCurrentMethod = min(min(countOfEyes, countOfMouths), countOfBodies);
+        totalNumberOfKatryoshka += countOfCurrentMethod;
+        countOfEyes -= countOfCurrentMethod;
+        countOfMouths -= countOfCurrentMethod;
+        countOfBodies -= countOfCurrentMethod;
+
+        countOfCurrentMethod = min(min(countOfEyes/2, countOfMouths), countOfBodies);
+        totalNumberOfKatryoshka += countOfCurrentMethod;
+        countOfEyes -= (countOfCurrentMethod * 2);
+        countOfMouths -= countOfCurrentMethod;
+        countOfBodies -= countOfCurrentMethod;
+
+        countOfCurrentMethod = min(countOfEyes/2, countOfBodies);
+        totalNumberOfKatryoshka += countOfCurrentMethod;
+        countOfEyes -= (countOfCurrentMethod * 2);
+        countOfBodies -= countOfCurrentMethod;
+
+        return totalNumberOfKatryoshka;
+    }
+};
+
+int main()
+{
+    unsigned long long countOfEyes, countOfMouths, countOfBodies;
+    cin>>countOfEyes>>countOfMouths>>countOfBodies;
+    ProblemAnswer problemAnswer;
+    cout<<problemAnswer.GetMaxNumberofKatryoshka(countOfEyes, countOfMouths, countOfBodies);
+
+    return 0;
+}
