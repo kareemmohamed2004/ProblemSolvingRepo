@@ -1,0 +1,28 @@
+#include <iostream>
+#include<string>
+using namespace std;
+
+class ProblemAnswer
+{
+    public:
+    string GetDataType(unsigned int n, unsigned int k, unsigned int a)
+    {   
+        if((((n % a) * (k % a)) % a))
+            return "double";
+        
+        if((double)(((double)max(n , k) / (double)a) * (double)min(n , k)) <= (double)2147483647)
+            return "int";
+        
+        return "long long";    
+    }
+};
+
+int main()
+{
+    unsigned int n, k, a;
+    cin>>n>>k>>a;
+    ProblemAnswer problemAnswer;
+    cout<<problemAnswer.GetDataType(n, k, a);
+
+    return 0;
+}
