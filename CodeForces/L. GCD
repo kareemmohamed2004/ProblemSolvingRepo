@@ -1,0 +1,36 @@
+#include <iostream>
+#include<string>
+using namespace std;
+
+class ProblemAnswer
+{
+    public:
+    unsigned short GetGCD(unsigned short a, unsigned short b)
+    {
+        unsigned short smallerNumber, largerNumber, maxGCD, quotient;
+        smallerNumber = (a <= b) ? a : b;
+        largerNumber = (a > b) ? a : b;
+        maxGCD = 1;
+        if(!(largerNumber % smallerNumber))
+            return smallerNumber;
+        for (unsigned short i = 2; (i * i) <= smallerNumber; ++i)
+        {
+            if(!(smallerNumber % i))
+            {
+                quotient = smallerNumber / i;
+                maxGCD = ((!(largerNumber % i)) && (maxGCD < i)) ? i : maxGCD;
+                maxGCD = ((!(largerNumber % quotient)) && (maxGCD < quotient)) ? quotient : maxGCD;
+            }
+        }
+        return maxGCD;
+    }
+};
+
+int main()
+{
+    unsigned short a, b;
+    ProblemAnswer answer;
+    cin>>a>>b;
+    cout<<answer.GetGCD(a , b);
+    return 0;
+}
