@@ -1,0 +1,46 @@
+#include <iostream>
+#include<string>
+using namespace std;
+
+class ProblemAnswer
+{
+    public:
+    string GetLuckyNumbersInSpecifiedRange(unsigned int a, unsigned int b)
+    {
+        string luckyNumbers = "";
+        unsigned int temp, remainder;
+        bool isAllDigitsLucky;
+        for (unsigned int i = a; i <= b ; ++i)
+        {
+            isAllDigitsLucky = true;
+            temp = i;
+            do
+            {
+                remainder = temp % 10;
+                temp /= 10;
+                if((remainder != 4) && (remainder != 7))
+                    isAllDigitsLucky = false;
+            } while (temp && isAllDigitsLucky);
+
+            if(isAllDigitsLucky)
+            {
+                luckyNumbers += to_string(i);
+                if(i < b)
+                    luckyNumbers += ' ';
+            }
+        }
+        if(luckyNumbers.size() == 0)
+            luckyNumbers = "-1";
+        return luckyNumbers;
+    }
+};
+
+int main()
+{
+    unsigned int a, b;
+    ProblemAnswer answer;
+    cin>>a>>b;
+    string luckyNumbers = answer.GetLuckyNumbersInSpecifiedRange(a , b);
+    cout<< luckyNumbers;
+    return 0;
+}
