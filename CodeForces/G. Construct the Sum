@@ -1,0 +1,63 @@
+#include <iostream>
+#include<string>
+using namespace std;
+
+class ProblemAnswer
+{
+    public:
+    string GetTheDistinctNumbersThatMakeTheDesiredSum(unsigned long long n, unsigned long long s)
+    {
+        string result = "";
+        unsigned long long sumFromOneToN = (n * (n + 1)) / 2;
+        if(sumFromOneToN < s)
+            return "-1";
+        
+        if(sumFromOneToN >= s)
+        {
+            unsigned long long currentSum = 0;
+            unsigned int i = 1;
+            do
+            {
+                currentSum += i;
+                ++i;
+            } while (currentSum < s);
+            
+            
+            unsigned long long difference = currentSum - s;
+            currentSum = 0;
+            i = 1;
+            do
+            {
+                if(i != difference)
+                {
+                    currentSum += i;
+                    result += to_string(i);
+                    if(currentSum < s)
+                        result += " ";
+                }
+                ++i;
+            } while (currentSum < s);
+            
+            
+            if(result.size() > 0 && result[result.size() - 1] == ' ')
+                result.erase(result.size() - 1);
+        }
+        return result;
+    }
+};
+
+int main()
+{
+    unsigned short t;
+    unsigned long long n, s;
+    ProblemAnswer answer;
+    cin>>t;
+    for (unsigned short i = 0; i < t; ++i)
+    {
+        cin>>n>>s;
+        cout<<answer.GetTheDistinctNumbersThatMakeTheDesiredSum(n , s);
+        if(i < t-1)
+            cout<<endl;
+    }
+    return 0;
+}
