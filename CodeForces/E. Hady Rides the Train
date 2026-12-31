@@ -1,0 +1,29 @@
+#include <iostream>
+#include<string>
+using namespace std;
+
+class ProblemAnswer
+{
+    public:
+    string GetSeatRowAndColumn(unsigned long long id)
+    {
+        unsigned long long row, column;
+        row = id / 4;
+        if(row % 2 == 0)
+            column = id % 4;
+        else
+            column = 3 - (id % 4);
+        
+        return to_string(row) + ' ' + to_string(column);
+    }
+};
+
+int main()
+{
+    unsigned long long id;
+    ProblemAnswer answer;
+    cin>>id;
+    cout<<answer.GetSeatRowAndColumn(id)<<endl;
+    
+    return 0;
+}
